@@ -99,3 +99,17 @@ class TestSpansLine:
         node = _first(src, "class_declaration")
         assert node.end_point[0] == 1
         assert not spans_line(node, 1, src.split(b"\n")[1])
+
+
+class TestAKeywordIsNotCutFromAName:
+    """A name that begins with a keyword stays whole (PUML-126): 0.5 turned
+    ``components ..> Component`` into ``s ..> Component``."""
+
+    def test_the_source_of_a_relation_stays_whole(self) -> None:
+        for name in ("components", "classes", "interfaces", "packages", "actors"):
+            src = f"@startuml\n{name} ..> Target\n@enduml\n"
+            assert format_text(src) == src
+
+    def test_the_case_found_in_a_real_sheet_stays_whole(self) -> None:
+        src = "@startuml CL_Family\n  components ..> Component\n"
+        assert "components ..> Component" in format_text(src)

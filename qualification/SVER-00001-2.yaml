@@ -1,9 +1,11 @@
 verification:
-  id: SVER-00001-1
+  id: SVER-00001-2
   req_id: SREQ-00002-2
   title: The golden diagram and the system corpus keep every non-whitespace byte in order
   description: >
     Squashing every space and tab out of each line yields identical sequences for input and output on the golden diagram, and every diagram in the repository's design tree (or any corpus named by PLANTUML_FMT_CORPUS) keeps its non-whitespace bytes in order. A line a rewrite does not cover (a label whose last byte is a brace the grammar leaves raw) keeps its bytes. Byte order of the non-whitespace content is a sufficient check that the meaning survived.
+    Revision 2 signs the case of a line no rewrite covers, added in place
+    under revision 1 together with its test (PUML-118).
   method: test
   test_ids:
     - tests/system/test_golden_invariants.py::test_only_whitespace_changes

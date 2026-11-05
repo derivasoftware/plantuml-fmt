@@ -11,4 +11,4 @@ verification:
     - tests/system/test_golden_invariants.py::test_only_whitespace_changes
     - tests/system/test_golden_invariants.py::test_a_line_the_rewrite_does_not_cover_keeps_its_bytes
     - tests/system/test_system_corpus.py::test_corpus_file_formats_lossless_and_idempotent
-  status: DRAFT
+  status: APPROVED

@@ -7,5 +7,10 @@
 [project]
 asil = "NA"
 
+[diagnose]
+# Approved-artefact history reviewed up to this commit (PUML-118). The
+# reviewed findings are listed in the merge request of that card.
+approved_mutation_since = "f69d7099bf66637fbc75942b52d59616af0de481"
+
 [sources]
 python = ["src"]

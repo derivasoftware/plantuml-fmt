@@ -124,3 +124,13 @@ def test_activity_formatting_is_idempotent():
 def test_box_indents_and_reference_body_is_frozen():
     assert format_text(LIFECYCLE) == LIFECYCLE_CANON
     assert format_text(LIFECYCLE_CANON) == LIFECYCLE_CANON
+
+
+def test_partition_named_beyond_ascii_indents_its_body():
+    """A partition named with a letter beyond ASCII is a name since grammar
+    0.16.10 (PUML-134), so its body indents like any partition's (PUML-145)."""
+    src = "@startuml\nstart\npartition Preparación {\n:Leer;\n}\nstop\n@enduml\n"
+    assert (
+        format_text(src)
+        == "@startuml\nstart\npartition Preparación {\n  :Leer;\n}\nstop\n@enduml\n"
+    )
